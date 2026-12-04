@@ -5,15 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack flat zip into project folders
+      - name: Put files into project folders
         run: |
-          unzip -q paintcraft-flat.zip -d flat
-          for f in flat/*; do
-            n=$(basename "$f")
-            dest="paintcraft/${n//__//}"
+          mkdir -p paintcraft
+          cp build.gradle gradle.properties settings.gradle paintcraft/
+          for f in *__*; do
+            dest="paintcraft/${f//__//}"
             mkdir -p "$(dirname "$dest")"
             cp "$f" "$dest"
           done
+          find paintcraft -type f
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
