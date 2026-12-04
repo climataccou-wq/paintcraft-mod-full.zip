@@ -5,7 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q paintcraft-mod-full.zip
+      - name: Unpack flat zip into project folders
+        run: |
+          unzip -q paintcraft-flat.zip -d flat
+          for f in flat/*; do
+            n=$(basename "$f")
+            dest="paintcraft/${n//__//}"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
