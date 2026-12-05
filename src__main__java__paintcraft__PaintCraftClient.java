@@ -16,11 +16,11 @@ public class PaintCraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         PaintData.load();
         PaintBridge.opener = key -> MinecraftClient.getInstance().setScreen(new PaintScreen(key));
-        ModelLoadingPlugin.register(ctx -> ctx.modifyModelAfterBake().register((model, context) -> wrap(model, context.topLevelId())));
+        ModelLoadingPlugin.register(ctx -> ctx.modifyModelAfterBake().register((model, context) -> wrap(model, context.id())));
     }
 
-    private static BakedModel wrap(BakedModel model, ModelIdentifier id) {
-        if (id == null) return model;
+    private static BakedModel wrap(BakedModel model, Identifier fullId) {
+        if (!(fullId instanceof ModelIdentifier id)) return model;
         Identifier rid = new Identifier(id.getNamespace(), id.getPath());
         String key;
         if ("inventory".equals(id.getVariant())) {

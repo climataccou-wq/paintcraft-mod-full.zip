@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -14,7 +15,6 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.TypeFilter;
 
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class PaintCraft implements ModInitializer {
         // Предметы, брошенные в воду ровно в количестве стака -> карандаш предмета
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             if (world.getTime() % 10 != 0) return;
-            List<ItemEntity> list = world.getEntitiesByType(TypeFilter.instanceOf(ItemEntity.class), e -> e.isTouchingWater());
+            List<? extends ItemEntity> list = world.getEntitiesByType(EntityType.ITEM, e -> e.isTouchingWater());
             for (ItemEntity e : list) {
                 ItemStack s = e.getStack();
                 if (s.isOf(PENCIL) || s.getCount() < s.getMaxCount()) continue;
